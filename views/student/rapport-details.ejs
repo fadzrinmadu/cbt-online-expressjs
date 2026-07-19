@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: "Rapport · " + course.name }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content" class="flex">
+    <%- include("../partials/student-sidebar", { activeMenu: "courses" }) %>
+    <div id="menu-content" class="flex flex-col w-full pb-[30px]">
+      <%- include("../partials/topbar") %>
+      <%- include("../partials/flash") %>
+      <div class="flex flex-col gap-10 px-5 mt-5">
+        <div class="breadcrumb flex items-center gap-[30px]">
+          <a href="/student/courses" class="text-[#7F8190]">My Courses</a>
+          <span class="text-[#7F8190]">/</span>
+          <span class="text-[#0A090B] font-semibold">Rapport</span>
+        </div>
+      </div>
+      <div class="header ml-[70px] pr-[70px] w-[940px] flex items-center justify-between mt-10">
+        <div class="flex gap-6 items-center">
+          <div class="w-[100px] h-[100px] flex shrink-0 relative overflow-hidden rounded-[20px] bg-[#EAE8FE] items-center justify-center">
+            <% if (course.iconUrl) { %>
+              <img src="<%= course.iconUrl %>" class="w-full h-full object-cover" alt="icon">
+            <% } else { %>
+              <span class="w-full h-full flex items-center justify-center font-bold text-[#6436F1] text-3xl"><%= course.name.charAt(0).toUpperCase() %></span>
+            <% } %>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h1 class="font-extrabold text-[26px] leading-[39px]"><%= course.name %></h1>
+            <div class="flex items-center">
+              <div class="flex gap-[10px] items-center">
+                <div class="w-6 h-6 flex shrink-0"><img src="/assets/images/icons/note-text.svg" alt="icon"></div>
+                <p class="font-semibold"><%= correctCount %> of <%= total %> correct</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <p class="p-[16px_20px] rounded-[10px] <%= passed ? 'bg-[#06BC65] outline-[#06BC65]' : 'bg-[#FD445E] outline-[#FD445E]' %> font-bold text-lg text-white outline-dashed outline-[3px] outline-offset-[7px] mr-[10px]">
+            <%= attempt.score %>% · <%= passed ? "Passed" : "Not Passed" %>
+          </p>
+        </div>
+      </div>
+      <div class="result flex flex-col gap-5 mx-[70px] w-[870px] mt-[30px]">
+        <% attempt.answers.forEach(function(answer, idx) { %>
+        <div class="question-card w-full flex items-center justify-between p-4 border border-[#EEEEEE] rounded-[20px]">
+          <div class="flex flex-col gap-[6px]">
+            <p class="text-[#7F8190]">Question <%= idx + 1 %></p>
+            <p class="font-bold text-xl"><%= answer.question.text %></p>
+            <p class="text-[#7F8190] text-sm">Your answer: <%= answer.selectedOption ? answer.selectedOption.text : "—" %></p>
+          </div>
+          <div class="flex items-center gap-[14px]">
+            <p class="<%= answer.isCorrect ? 'bg-[#06BC65]' : 'bg-[#FD445E]' %> rounded-full p-[8px_20px] text-white font-semibold text-sm"><%= answer.isCorrect ? "Success" : "Failed" %></p>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

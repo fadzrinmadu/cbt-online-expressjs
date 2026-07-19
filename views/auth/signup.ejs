@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: "Sign Up" }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="signup" class="flex w-full min-h-[832px] relative">
+    <nav class="flex items-center px-[50px] pt-[30px] w-full absolute top-0">
+      <div class="flex items-center">
+        <a href="/signin" class="font-extrabold text-2xl tracking-tight text-[#0A090B]">Online<span class="text-[#6436F1]">CBT</span></a>
+      </div>
+      <div class="flex items-center justify-end w-full">
+        <ul class="flex items-center gap-[30px]">
+          <li class="h-[52px] flex items-center">
+            <a href="/signin" class="font-semibold text-white p-[14px_30px] bg-[#0A090B] rounded-full text-center">Sign In</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="left-side min-h-screen flex flex-col w-full pb-[30px] pt-[82px]">
+      <div class="h-full w-full flex items-center justify-center">
+        <form class="flex flex-col gap-[30px] w-[450px] shrink-0" method="POST" action="/signup">
+          <h1 class="font-bold text-2xl leading-9">Sign Up</h1>
+
+          <% if (typeof errorMessages !== "undefined" && errorMessages.length) { %>
+            <% errorMessages.forEach(function(msg) { %>
+              <div class="p-[14px_20px] rounded-[14px] bg-[#FFEBEE] border border-[#FD445E] text-[#FD445E] font-semibold text-sm"><%= msg %></div>
+            <% }) %>
+          <% } %>
+
+          <div class="flex flex-col gap-2">
+            <p class="font-semibold">Complete Name</p>
+            <div class="flex items-center w-full h-[52px] p-[14px_16px] rounded-full border border-[#EEEEEE] focus-within:border-2 focus-within:border-[#0A090B]">
+              <div class="mr-[14px] w-6 h-6 flex items-center justify-center overflow-hidden">
+                <img src="/assets/images/icons/profile.svg" class="h-full w-full object-contain" alt="icon">
+              </div>
+              <input type="text" class="font-semibold placeholder:text-[#7F8190] placeholder:font-normal w-full outline-none" placeholder="Write your correct input here" name="name" value="<%= formValues.name || '' %>" required>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <p class="font-semibold">Email Address</p>
+            <div class="flex items-center w-full h-[52px] p-[14px_16px] rounded-full border border-[#EEEEEE] focus-within:border-2 focus-within:border-[#0A090B]">
+              <div class="mr-[14px] w-6 h-6 flex items-center justify-center overflow-hidden">
+                <img src="/assets/images/icons/sms.svg" class="h-full w-full object-contain" alt="icon">
+              </div>
+              <input type="email" class="font-semibold placeholder:text-[#7F8190] placeholder:font-normal w-full outline-none" placeholder="Write your correct input here" name="email" value="<%= formValues.email || '' %>" required>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <p class="font-semibold">Password</p>
+            <div class="flex items-center w-full h-[52px] p-[14px_16px] rounded-full border border-[#EEEEEE] focus-within:border-2 focus-within:border-[#0A090B]">
+              <div class="mr-[14px] w-6 h-6 flex items-center justify-center overflow-hidden">
+                <img src="/assets/images/icons/lock.svg" class="h-full w-full object-contain" alt="icon">
+              </div>
+              <input type="password" class="font-semibold placeholder:text-[#7F8190] placeholder:font-normal w-full outline-none" placeholder="Write your correct input here" name="password" required minlength="6">
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <p class="font-semibold">Confirm Password</p>
+            <div class="flex items-center w-full h-[52px] p-[14px_16px] rounded-full border border-[#EEEEEE] focus-within:border-2 focus-within:border-[#0A090B]">
+              <div class="mr-[14px] w-6 h-6 flex items-center justify-center overflow-hidden">
+                <img src="/assets/images/icons/lock.svg" class="h-full w-full object-contain" alt="icon">
+              </div>
+              <input type="password" class="font-semibold placeholder:text-[#7F8190] placeholder:font-normal w-full outline-none" placeholder="Write your correct input here" name="confirm-password" required minlength="6">
+            </div>
+          </div>
+          <div class="flex flex-col gap-[10px]">
+            <p class="font-semibold">I am joining as a</p>
+            <div class="flex gap-[10px] items-center">
+              <label class="group relative flex w-full items-center justify-center gap-[10px] p-[14px_16px] border border-[#EEEEEE] rounded-full transition-all duration-300 has-[:checked]:border-2 has-[:checked]:border-[#0A090B] cursor-pointer">
+                <input type="radio" name="role" value="STUDENT" class="hidden" <%= formValues.role !== 'TEACHER' ? 'checked' : '' %>>
+                <span class="font-semibold">Student</span>
+              </label>
+              <label class="group relative flex w-full items-center justify-center gap-[10px] p-[14px_16px] border border-[#EEEEEE] rounded-full transition-all duration-300 has-[:checked]:border-2 has-[:checked]:border-[#0A090B] cursor-pointer">
+                <input type="radio" name="role" value="TEACHER" class="hidden" <%= formValues.role === 'TEACHER' ? 'checked' : '' %>>
+                <span class="font-semibold">Teacher / Manager</span>
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="w-full h-[52px] p-[14px_30px] bg-[#6436F1] rounded-full font-bold text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D] text-center">Create My Account</button>
+          <p class="text-center text-[#7F8190]">Already have an account? <a href="/signin" class="font-semibold text-[#6436F1]">Sign In</a></p>
+        </form>
+      </div>
+    </div>
+    <div class="right-side min-h-screen flex flex-col w-[650px] shrink-0 pb-[30px] pt-[82px] bg-[#6436F1]">
+      <div class="h-full w-full flex flex-col items-center justify-center pt-[66px] gap-[100px]">
+        <div class="w-[500px] h-[360px] flex shrink-0 overflow-hidden">
+          <img src="/assets/images/thumbnail/sign-in-illustration.png" class="w-full h-full object-contain" alt="banner">
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

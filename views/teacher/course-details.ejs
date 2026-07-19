@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: course.name }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content" class="flex">
+    <%- include("../partials/teacher-sidebar", { activeMenu: "courses" }) %>
+    <div id="menu-content" class="flex flex-col w-full pb-[30px]">
+      <%- include("../partials/topbar") %>
+      <%- include("../partials/flash") %>
+      <div class="flex flex-col gap-10 px-5 mt-5">
+        <div class="breadcrumb flex items-center gap-[30px]">
+          <a href="/teacher/courses" class="text-[#7F8190]">Manage Courses</a>
+          <span class="text-[#7F8190]">/</span>
+          <span class="text-[#0A090B] font-semibold">Course Details</span>
+        </div>
+      </div>
+      <div class="header ml-[70px] pr-[70px] w-[940px] flex items-center justify-between mt-10">
+        <div class="flex gap-6 items-center">
+          <div class="w-[150px] h-[150px] flex shrink-0 relative overflow-hidden rounded-[20px] bg-[#EAE8FE] items-center justify-center">
+            <% if (course.iconUrl) { %>
+              <img src="<%= course.iconUrl %>" class="w-full h-full object-cover" alt="icon">
+            <% } else { %>
+              <span class="w-full h-full flex items-center justify-center font-bold text-[#6436F1] text-4xl"><%= course.name.charAt(0).toUpperCase() %></span>
+            <% } %>
+            <p class="p-[8px_16px] rounded-full bg-[#FFF2E6] font-bold text-sm text-[#F6770B] absolute bottom-0 transform -translate-x-1/2 left-1/2 text-nowrap"><%= course.category %></p>
+          </div>
+          <div class="flex flex-col gap-5">
+            <h1 class="font-extrabold text-[30px] leading-[45px]"><%= course.name %></h1>
+            <div class="flex items-center gap-5">
+              <div class="flex gap-[10px] items-center">
+                <div class="w-6 h-6 flex shrink-0"><img src="/assets/images/icons/calendar-add.svg" alt="icon"></div>
+                <p class="font-semibold"><%= new Date(course.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %></p>
+              </div>
+              <div class="flex gap-[10px] items-center">
+                <div class="w-6 h-6 flex shrink-0"><img src="/assets/images/icons/profile-2user-outline.svg" alt="icon"></div>
+                <p class="font-semibold"><%= course._count.enrollments %> students</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <a href="#" id="more-button" class="toggle-button w-[46px] h-[46px] flex shrink-0 rounded-full items-center justify-center border border-[#EEEEEE]">
+            <img src="/assets/images/icons/more.svg" alt="icon">
+          </a>
+          <div class="dropdown-menu absolute hidden right-0 top-[66px] w-[270px] flex flex-col gap-4 p-5 border border-[#EEEEEE] bg-white rounded-[18px] transition-all duration-300 shadow-[0_10px_16px_0_#0A090B0D] z-10">
+            <a href="/teacher/courses/<%= course.id %>/students/add" class="flex gap-[10px] items-center">
+              <div class="w-5 h-5"><img src="/assets/images/icons/profile-2user-outline.svg" alt="icon"></div>
+              <span class="font-semibold text-sm">Add Students</span>
+            </a>
+            <a href="/teacher/courses/<%= course.id %>/students" class="flex gap-[10px] items-center">
+              <div class="w-5 h-5"><img src="/assets/images/icons/profile-2user-outline.svg" alt="icon"></div>
+              <span class="font-semibold text-sm">View Students</span>
+            </a>
+            <a href="/teacher/courses/<%= course.id %>/rapport" class="flex gap-[10px] items-center">
+              <div class="w-5 h-5"><img src="/assets/images/icons/chart-2.svg" alt="icon"></div>
+              <span class="font-semibold text-sm">View Rapport</span>
+            </a>
+            <a href="/teacher/courses/<%= course.id %>/edit" class="flex gap-[10px] items-center">
+              <div class="w-5 h-5"><img src="/assets/images/icons/note-favorite-outline.svg" alt="icon"></div>
+              <span class="font-semibold text-sm">Edit Course Details</span>
+            </a>
+            <form method="POST" action="/teacher/courses/<%= course.id %>" onsubmit="return confirm('Delete this course and all its data? This cannot be undone.');">
+              <input type="hidden" name="_method" value="DELETE">
+              <button type="submit" class="flex gap-[10px] items-center text-[#FD445E]">
+                <div class="w-5 h-5">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.5 4.98332C14.725 4.70832 11.9333 4.56665 9.15 4.56665C7.5 4.56665 5.85 4.64998 4.2 4.81665L2.5 4.98332" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7.08325 4.14163L7.26659 3.04996C7.39992 2.25829 7.49992 1.66663 8.90825 1.66663H11.0916C12.4999 1.66663 12.6083 2.29163 12.7333 3.05829L12.9166 4.14163" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15.7084 7.6167L15.1667 16.0084C15.0751 17.3167 15.0001 18.3334 12.6751 18.3334H7.32508C5.00008 18.3334 4.92508 17.3167 4.83341 16.0084L4.29175 7.6167" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8.6084 13.75H11.3834" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7.91675 10.4166H12.0834" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="font-semibold text-sm">Delete Course</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div id="course-test" class="mx-[70px] w-[870px] mt-[30px]">
+        <h2 class="font-bold text-2xl">Course Tests</h2>
+        <div class="flex flex-col gap-[30px] mt-2">
+          <a href="/teacher/courses/<%= course.id %>/questions/new" class="w-full h-[92px] flex items-center justify-center p-4 border-dashed border-2 border-[#0A090B] rounded-[20px]">
+            <div class="flex items-center gap-5">
+              <div><img src="/assets/images/icons/note-add.svg" alt="icon"></div>
+              <p class="font-bold text-xl">New Question</p>
+            </div>
+          </a>
+          <% if (course.questions.length === 0) { %>
+            <p class="text-[#7F8190] text-center">No questions yet. Add your first one above.</p>
+          <% } %>
+          <% course.questions.forEach(function(question, idx) { %>
+          <div class="question-card w-full flex items-center justify-between p-4 border border-[#EEEEEE] rounded-[20px]">
+            <div class="flex flex-col gap-[6px]">
+              <p class="text-[#7F8190]">Question <%= idx + 1 %> · <%= question.options.length %> answers</p>
+              <p class="font-bold text-xl"><%= question.text %></p>
+            </div>
+            <div class="flex items-center gap-[14px]">
+              <a href="/teacher/courses/<%= course.id %>/questions/<%= question.id %>/edit" class="bg-[#0A090B] p-[14px_30px] rounded-full text-white font-semibold">Edit</a>
+              <form method="POST" action="/teacher/courses/<%= course.id %>/questions/<%= question.id %>" onsubmit="return confirm('Delete this question?');">
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit" class="w-[52px] h-[52px] flex shrink-0 items-center justify-center rounded-full bg-[#FD445E]">
+                  <img src="/assets/images/icons/trash.svg" alt="icon">
+                </button>
+              </form>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuButton = document.getElementById('more-button');
+      const dropdownMenu = document.querySelector('.dropdown-menu');
+      menuButton.addEventListener('click', function (e) {
+        e.preventDefault();
+        dropdownMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', function (event) {
+        const isClickInside = menuButton.contains(event.target) || dropdownMenu.contains(event.target);
+        if (!isClickInside) dropdownMenu.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

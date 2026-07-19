@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: "Manage Courses" }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content" class="flex">
+    <%- include("../partials/teacher-sidebar", { activeMenu: "courses" }) %>
+    <div id="menu-content" class="flex flex-col w-full pb-[30px]">
+      <%- include("../partials/topbar") %>
+      <%- include("../partials/flash") %>
+      <div class="flex flex-col px-5 mt-5">
+        <div class="w-full flex justify-between items-center">
+          <div class="flex flex-col gap-1">
+            <p class="font-extrabold text-[30px] leading-[45px]">Manage Course</p>
+            <p class="text-[#7F8190]">Provide high quality for best students</p>
+          </div>
+          <a href="/teacher/courses/new" class="h-[52px] p-[14px_20px] bg-[#6436F1] rounded-full font-bold text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D]">Add New Course</a>
+        </div>
+      </div>
+
+      <% if (courses.length === 0) { %>
+        <div class="flex flex-col items-center justify-center gap-4 mt-[80px] px-5 text-center">
+          <p class="font-bold text-xl">No courses yet</p>
+          <p class="text-[#7F8190]">Create your first course to start adding questions and students.</p>
+          <a href="/teacher/courses/new" class="h-[52px] p-[14px_30px] bg-[#6436F1] rounded-full font-bold text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D]">Add New Course</a>
+        </div>
+      <% } else { %>
+      <div class="course-list-container flex flex-col px-5 mt-[30px] gap-[30px]">
+        <div class="course-list-header flex flex-nowrap justify-between gap-4 pb-4 pr-10 border-b border-[#EEEEEE]">
+          <div class="flex shrink-0 w-[300px]"><p class="text-[#7F8190]">Course</p></div>
+          <div class="flex justify-center shrink-0 w-[150px]"><p class="text-[#7F8190]">Date Created</p></div>
+          <div class="flex justify-center shrink-0 w-[130px]"><p class="text-[#7F8190]">Students</p></div>
+          <div class="flex justify-center shrink-0 w-[170px]"><p class="text-[#7F8190]">Category</p></div>
+          <div class="flex justify-center shrink-0 w-[160px]"><p class="text-[#7F8190]">Action</p></div>
+        </div>
+        <% courses.forEach(function(course) { %>
+        <div class="list-items relative flex flex-nowrap justify-between gap-4 pr-10">
+          <div class="flex shrink-0 w-[300px]">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 flex shrink-0 overflow-hidden rounded-full bg-[#EAE8FE] items-center justify-center">
+                <% if (course.iconUrl) { %>
+                  <img src="<%= course.iconUrl %>" class="object-cover w-full h-full" alt="thumbnail">
+                <% } else { %>
+                  <span class="font-bold text-[#6436F1] text-xl"><%= course.name.charAt(0).toUpperCase() %></span>
+                <% } %>
+              </div>
+              <div class="flex flex-col gap-[2px]">
+                <p class="font-bold text-lg"><%= course.name %></p>
+                <p class="text-[#7F8190]"><%= course.questions ? course.questions.length : (course._count ? course._count.questions : 0) %> questions</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex shrink-0 w-[150px] items-center justify-center">
+            <p class="font-semibold"><%= new Date(course.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %></p>
+          </div>
+          <div class="flex shrink-0 w-[130px] items-center justify-center">
+            <p class="font-semibold"><%= course._count ? course._count.enrollments : 0 %></p>
+          </div>
+          <div class="flex shrink-0 w-[170px] items-center justify-center">
+            <p class="p-[8px_16px] rounded-full bg-[#EAE8FE] font-bold text-sm text-[#6436F1] text-nowrap"><%= course.category %></p>
+          </div>
+          <div class="flex shrink-0 w-[160px] items-center justify-end">
+            <div class="relative h-[41px] w-[140px]">
+              <div class="menu-dropdown w-[140px] max-h-[41px] overflow-hidden absolute right-0 top-0 p-[10px_16px] bg-white flex flex-col gap-3 border border-[#EEEEEE] transition-all duration-300 hover:shadow-[0_10px_16px_0_#0A090B0D] rounded-[18px] z-10">
+                <button onclick="toggleMaxHeight(this)" class="flex items-center justify-between font-bold text-sm w-full">
+                  menu
+                  <img src="/assets/images/icons/arrow-down.svg" alt="icon">
+                </button>
+                <a href="/teacher/courses/<%= course.id %>" class="flex items-center justify-between font-bold text-sm w-full">Manage</a>
+                <a href="/teacher/courses/<%= course.id %>/students" class="flex items-center justify-between font-bold text-sm w-full">Students</a>
+                <a href="/teacher/courses/<%= course.id %>/rapport" class="flex items-center justify-between font-bold text-sm w-full">Rapport</a>
+                <a href="/teacher/courses/<%= course.id %>/edit" class="flex items-center justify-between font-bold text-sm w-full">Edit Course</a>
+                <form method="POST" action="/teacher/courses/<%= course.id %>" onsubmit="return confirm('Delete this course? This cannot be undone.');">
+                  <input type="hidden" name="_method" value="DELETE">
+                  <button type="submit" class="flex items-center justify-between font-bold text-sm w-full text-[#FD445E]">Delete</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <%- include("../partials/pagination") %>
+      <% } %>
+    </div>
+  </section>
+
+  <script>
+    function toggleMaxHeight(button) {
+      const menuDropdown = button.parentElement;
+      const row = menuDropdown.closest('.list-items');
+      const opening = !menuDropdown.classList.contains('max-h-fit');
+
+      document.querySelectorAll('.list-items.z-20').forEach((r) => r.classList.remove('z-20'));
+      document.querySelectorAll('.menu-dropdown.max-h-fit').forEach((d) => {
+        d.classList.remove('max-h-fit', 'shadow-[0_10px_16px_0_#0A090B0D]');
+      });
+
+      if (opening) {
+        menuDropdown.classList.add('max-h-fit', 'shadow-[0_10px_16px_0_#0A090B0D]');
+        if (row) row.classList.add('z-20');
+      }
+    }
+    document.addEventListener('click', function (event) {
+      const menuDropdowns = document.querySelectorAll('.menu-dropdown');
+      const clickedInside = Array.from(menuDropdowns).some((d) => d.contains(event.target));
+      if (!clickedInside) {
+        menuDropdowns.forEach((d) => d.classList.remove('max-h-fit', 'shadow-[0_10px_16px_0_#0A090B0D]'));
+        document.querySelectorAll('.list-items.z-20').forEach((r) => r.classList.remove('z-20'));
+      }
+    });
+  </script>
+</body>
+</html>

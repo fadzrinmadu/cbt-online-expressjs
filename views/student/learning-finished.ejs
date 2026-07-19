@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: "Test Finished" }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content">
+    <div class="border-b border-[#EEEEEE]">
+      <div class="nav flex items-center w-full h-[92px] max-w-[1280px] mx-auto justify-between p-5">
+        <div class="flex items-center gap-4">
+          <div class="w-[50px] h-[50px] flex shrink-0 overflow-hidden rounded-full bg-[#EAE8FE] items-center justify-center">
+            <% if (course.iconUrl) { %>
+              <img src="<%= course.iconUrl %>" class="object-cover w-full h-full" alt="thumbnail">
+            <% } else { %>
+              <span class="font-bold text-[#6436F1]"><%= course.name.charAt(0).toUpperCase() %></span>
+            <% } %>
+          </div>
+          <div class="flex flex-col gap-[2px]">
+            <p class="font-bold text-lg"><%= course.name %></p>
+          </div>
+        </div>
+        <div class="flex gap-3 items-center">
+          <div class="flex flex-col text-right">
+            <p class="text-sm text-[#7F8190]">Howdy</p>
+            <p class="font-semibold"><%= currentUser.name %></p>
+          </div>
+          <div class="w-[46px] h-[46px]">
+            <img src="/assets/images/photos/default-photo.svg" alt="photo">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="finished flex flex-col gap-[40px] items-center justify-center mt-[120px] mb-[30px] w-full">
+      <div class="w-[160px] h-[160px] flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#EAE8FE]">
+        <% if (course.iconUrl) { %>
+          <img src="<%= course.iconUrl %>" class="object-cover w-full h-full" alt="<%= course.name %>">
+        <% } else { %>
+          <span class="font-extrabold text-[#6436F1] text-6xl"><%= course.name.charAt(0).toUpperCase() %></span>
+        <% } %>
+      </div>
+      <div class="flex flex-col gap-[6px] justify-center text-center">
+        <h1 class="font-bold text-2xl">Congratulations! <br>You Have Finished the Test</h1>
+        <p class="text-[#7F8190] w-[374px]">Your score was <span class="font-bold text-[#0A090B]"><%= attempt.score %>%</span>. Check your detailed rapport below.</p>
+      </div>
+      <a href="/student/courses/<%= course.id %>/rapport" class="w-fit p-[14px_30px] bg-[#6436F1] rounded-full font-bold text-sm text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D] text-center align-middle">View Test Result</a>
+    </div>
+  </section>
+</body>
+</html>

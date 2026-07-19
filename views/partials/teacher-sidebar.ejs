@@ -1,0 +1,40 @@
+<%
+  const active = typeof activeMenu !== "undefined" ? activeMenu : "courses";
+  function navClass(key) {
+    return "p-[10px_16px] flex items-center gap-[14px] rounded-full h-11 transition-all duration-300 hover:bg-[#2B82FE] hover:text-white"
+      + (active === key ? " bg-[#2B82FE] text-white" : "");
+  }
+%>
+<div id="sidebar" class="w-[270px] flex flex-col shrink-0 min-h-screen justify-between p-[30px] border-r border-[#EEEEEE] bg-[#FBFBFB]">
+  <div class="w-full flex flex-col gap-[30px]">
+    <a href="/teacher/courses" class="flex items-center justify-center">
+      <span class="font-extrabold text-2xl tracking-tight">Online<span class="text-[#6436F1]">CBT</span></span>
+    </a>
+    <ul class="flex flex-col gap-3">
+      <li><h3 class="font-bold text-xs text-[#A5ABB2]">DAILY USE</h3></li>
+      <li>
+        <a href="/teacher/courses" class="<%= navClass('courses') %>">
+          <div><img src="/assets/images/icons/note-favorite.svg" alt="icon"></div>
+          <p class="font-semibold">Courses</p>
+        </a>
+      </li>
+    </ul>
+    <ul class="flex flex-col gap-3">
+      <li><h3 class="font-bold text-xs text-[#A5ABB2]">OTHERS</h3></li>
+      <li>
+        <a href="#" class="p-[10px_16px] flex items-center gap-[14px] rounded-full h-11 transition-all duration-300 hover:bg-[#2B82FE] hover:text-white">
+          <div><img src="/assets/images/icons/setting-2.svg" alt="icon"></div>
+          <p class="font-semibold">Settings</p>
+        </a>
+      </li>
+      <li>
+        <form action="/logout" method="POST">
+          <button type="submit" class="w-full text-left p-[10px_16px] flex items-center gap-[14px] rounded-full h-11 transition-all duration-300 hover:bg-[#2B82FE] hover:text-white">
+            <div><img src="/assets/images/icons/security-safe.svg" alt="icon"></div>
+            <p class="font-semibold">Logout</p>
+          </button>
+        </form>
+      </li>
+    </ul>
+  </div>
+</div>

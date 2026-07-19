@@ -1,0 +1,14 @@
+<% if (typeof successMessages !== "undefined" && successMessages.length) { %>
+  <div class="flex flex-col gap-2 px-5 mt-5">
+    <% successMessages.forEach(function(msg) { %>
+      <div class="p-[14px_20px] rounded-[14px] bg-[#E7FBF1] border border-[#06BC65] text-[#06BC65] font-semibold text-sm"><%= msg %></div>
+    <% }) %>
+  </div>
+<% } %>
+<% if (typeof errorMessages !== "undefined" && errorMessages.length) { %>
+  <div class="flex flex-col gap-2 px-5 mt-5">
+    <% errorMessages.forEach(function(msg) { %>
+      <div class="p-[14px_20px] rounded-[14px] bg-[#FFEBEE] border border-[#FD445E] text-[#FD445E] font-semibold text-sm"><%= msg %></div>
+    <% }) %>
+  </div>
+<% } %>

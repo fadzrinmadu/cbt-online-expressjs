@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+public/css/output.css
+public/uploads/*
+!public/uploads/.gitkeep
+.DS_Store

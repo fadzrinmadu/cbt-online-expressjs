@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: "Browse Courses" }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content" class="flex">
+    <%- include("../partials/student-sidebar", { activeMenu: "browse" }) %>
+    <div id="menu-content" class="flex flex-col w-full pb-[30px]">
+      <%- include("../partials/topbar") %>
+      <%- include("../partials/flash") %>
+      <div class="flex flex-col px-5 mt-5">
+        <div class="flex flex-col gap-1">
+          <p class="font-extrabold text-[30px] leading-[45px]">Browse Courses</p>
+          <p class="text-[#7F8190]">Join a public course to start testing your knowledge</p>
+        </div>
+      </div>
+
+      <% if (courses.length === 0) { %>
+        <p class="text-[#7F8190] text-center mt-[80px]">No public courses available to join right now.</p>
+      <% } else { %>
+      <div class="grid grid-cols-3 gap-5 px-5 mt-[30px]">
+        <% courses.forEach(function(course) { %>
+        <div class="flex flex-col gap-4 p-4 border border-[#EEEEEE] rounded-[20px]">
+          <div class="w-full h-[120px] flex shrink-0 overflow-hidden rounded-[14px] bg-[#EAE8FE] items-center justify-center">
+            <% if (course.iconUrl) { %>
+              <img src="<%= course.iconUrl %>" class="object-cover w-full h-full" alt="thumbnail">
+            <% } else { %>
+              <span class="font-bold text-[#6436F1] text-3xl"><%= course.name.charAt(0).toUpperCase() %></span>
+            <% } %>
+          </div>
+          <div class="flex flex-col gap-1">
+            <p class="font-bold text-lg"><%= course.name %></p>
+            <p class="p-[6px_14px] w-fit rounded-full bg-[#D5EFFE] font-bold text-xs text-[#066DFE]"><%= course.category %></p>
+          </div>
+          <form method="POST" action="/student/browse/<%= course.id %>/enroll">
+            <button type="submit" class="w-full h-[46px] bg-[#6436F1] rounded-full font-bold text-sm text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D]">Join Course</button>
+          </form>
+        </div>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+  </section>
+</body>
+</html>

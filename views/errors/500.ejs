@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: "Something Went Wrong" }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section class="flex flex-col gap-6 items-center justify-center min-h-screen text-center px-5">
+    <h1 class="font-extrabold text-[80px] leading-none text-[#FD445E]">500</h1>
+    <p class="font-bold text-2xl">Something went wrong</p>
+    <p class="text-[#7F8190]"><%= message %></p>
+    <a href="/" class="h-[52px] p-[14px_30px] bg-[#6436F1] rounded-full font-bold text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D]">Go Home</a>
+  </section>
+</body>
+</html>

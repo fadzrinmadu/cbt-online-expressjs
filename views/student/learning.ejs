@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: course.name + " · Test" }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content">
+    <div class="border-b border-[#EEEEEE]">
+      <div class="nav flex items-center w-full h-[92px] max-w-[1280px] mx-auto justify-between p-5">
+        <div class="flex items-center gap-4">
+          <div class="w-[50px] h-[50px] flex shrink-0 overflow-hidden rounded-full bg-[#EAE8FE] items-center justify-center">
+            <% if (course.iconUrl) { %>
+              <img src="<%= course.iconUrl %>" class="object-cover w-full h-full" alt="thumbnail">
+            <% } else { %>
+              <span class="font-bold text-[#6436F1]"><%= course.name.charAt(0).toUpperCase() %></span>
+            <% } %>
+          </div>
+          <div class="flex flex-col gap-[2px]">
+            <p class="font-bold text-lg"><%= course.name %></p>
+            <p class="text-[#7F8190] text-sm">Question <%= progress.current %> of <%= progress.total %></p>
+          </div>
+        </div>
+        <div class="flex gap-3 items-center">
+          <div class="flex flex-col text-right">
+            <p class="text-sm text-[#7F8190]">Howdy</p>
+            <p class="font-semibold"><%= currentUser.name %></p>
+          </div>
+          <div class="w-[46px] h-[46px]">
+            <img src="/assets/images/photos/default-photo.svg" alt="photo">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%- include("../partials/flash") %>
+
+    <form class="learning flex flex-col gap-[50px] items-center mt-[50px] w-full pb-[30px]" method="POST" action="/student/courses/<%= course.id %>/learn/<%= question.id %>">
+      <h1 class="w-[821px] font-extrabold text-[46px] leading-[69px] text-center">
+        <%= question.text %>
+      </h1>
+      <div class="flex flex-col gap-[30px] max-w-[750px] w-full">
+        <% question.options.forEach(function(option, idx) { %>
+        <label for="opt-<%= option.id %>" class="group flex items-center justify-between rounded-full w-full border border-[#EEEEEE] p-[18px_20px] gap-[14px] transition-all duration-300 has-[:checked]:border-2 has-[:checked]:border-[#0A090B]">
+          <div class="flex items-center gap-[14px]">
+            <img src="/assets/images/icons/arrow-circle-right.svg" alt="icon">
+            <span class="font-semibold text-xl leading-[30px]"><%= option.text %></span>
+          </div>
+          <div class="hidden group-has-[:checked]:block">
+            <img src="/assets/images/icons/tick-circle.svg" alt="icon">
+          </div>
+          <input type="radio" name="answer" id="opt-<%= option.id %>" value="<%= option.id %>" class="hidden" required>
+        </label>
+        <% }) %>
+      </div>
+      <button type="submit" class="w-fit p-[14px_40px] bg-[#6436F1] rounded-full font-bold text-sm text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D] text-center align-middle">
+        <%= progress.current === progress.total ? "Save & Finish" : "Save & Next Question" %>
+      </button>
+    </form>
+  </section>
+</body>
+</html>

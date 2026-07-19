@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: "Rapport · " + course.name }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content" class="flex">
+    <%- include("../partials/teacher-sidebar", { activeMenu: "courses" }) %>
+    <div id="menu-content" class="flex flex-col w-full pb-[30px]">
+      <%- include("../partials/topbar") %>
+      <%- include("../partials/flash") %>
+      <div class="flex flex-col gap-10 px-5 mt-5">
+        <div class="breadcrumb flex items-center gap-[30px]">
+          <a href="/teacher/courses" class="text-[#7F8190]">Manage Courses</a>
+          <span class="text-[#7F8190]">/</span>
+          <a href="/teacher/courses/<%= course.id %>" class="text-[#7F8190]"><%= course.name %></a>
+          <span class="text-[#7F8190]">/</span>
+          <span class="text-[#0A090B] font-semibold">Rapport</span>
+        </div>
+      </div>
+      <div class="header flex flex-col gap-1 px-5 mt-5 ml-[65px]">
+        <h1 class="font-extrabold text-[30px] leading-[45px]">Rapport</h1>
+        <p class="text-[#7F8190]">Track student results for <%= course.name %></p>
+      </div>
+      <div class="mx-[70px] w-[870px] mt-[30px] flex flex-col gap-5">
+        <% if (rows.length === 0) { %>
+          <p class="text-[#7F8190] text-center">No students enrolled yet.</p>
+        <% } %>
+        <% rows.forEach(function(row) { %>
+        <div class="student-card w-full flex items-center justify-between p-4 border border-[#EEEEEE] rounded-[20px]">
+          <div class="flex gap-4 items-center">
+            <div class="w-[50px] h-[50px] flex shrink-0 rounded-full overflow-hidden">
+              <img src="/assets/images/photos/default-photo.svg" class="w-full h-full object-cover" alt="photo">
+            </div>
+            <div class="flex flex-col gap-[2px]">
+              <p class="font-bold text-lg"><%= row.student.name %></p>
+              <p class="text-[#7F8190]"><%= row.student.email %></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-[14px]">
+            <% if (row.attempt && row.attempt.finishedAt) { %>
+              <p class="p-[6px_10px] rounded-[10px] <%= row.attempt.score >= 60 ? 'bg-[#06BC65] outline-[#06BC65]' : 'bg-[#FD445E] outline-[#FD445E]' %> font-bold text-xs text-white outline-dashed outline-[2px] outline-offset-[4px] mr-[6px]">
+                <%= row.attempt.score %>%
+              </p>
+              <a href="/teacher/courses/<%= course.id %>/rapport/<%= row.student.id %>" class="bg-[#0A090B] p-[10px_20px] rounded-full text-white font-semibold text-sm">View Details</a>
+            <% } else if (row.attempt) { %>
+              <p class="p-[6px_10px] rounded-[10px] bg-[#F6770B] font-bold text-xs text-white outline-dashed outline-[2px] outline-[#F6770B] outline-offset-[4px] mr-[6px]">In Progress</p>
+            <% } else { %>
+              <p class="p-[6px_10px] rounded-[10px] bg-[#A5ABB2] font-bold text-xs text-white outline-dashed outline-[2px] outline-[#A5ABB2] outline-offset-[4px] mr-[6px]">Not Started</p>
+            <% } %>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

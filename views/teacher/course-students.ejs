@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: "Students · " + course.name }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content" class="flex">
+    <%- include("../partials/teacher-sidebar", { activeMenu: "courses" }) %>
+    <div id="menu-content" class="flex flex-col w-full pb-[30px]">
+      <%- include("../partials/topbar") %>
+      <%- include("../partials/flash") %>
+      <div class="flex flex-col gap-10 px-5 mt-5">
+        <div class="breadcrumb flex items-center gap-[30px]">
+          <a href="/teacher/courses" class="text-[#7F8190]">Manage Courses</a>
+          <span class="text-[#7F8190]">/</span>
+          <a href="/teacher/courses/<%= course.id %>" class="text-[#7F8190]"><%= course.name %></a>
+          <span class="text-[#7F8190]">/</span>
+          <span class="text-[#0A090B] font-semibold">Students</span>
+        </div>
+      </div>
+      <div class="header ml-[70px] pr-[70px] w-[940px] flex items-center justify-between mt-10">
+        <div class="flex flex-col gap-2">
+          <h1 class="font-extrabold text-[30px] leading-[45px]"><%= course.name %></h1>
+          <p class="text-[#7F8190]"><%= students.length %> student<%= students.length === 1 ? '' : 's' %> enrolled</p>
+        </div>
+        <a href="/teacher/courses/<%= course.id %>/students/add" class="h-[52px] p-[14px_30px] bg-[#6436F1] rounded-full font-bold text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D]">Add Student</a>
+      </div>
+      <div id="course-test" class="mx-[70px] w-[870px] mt-[30px]">
+        <h2 class="font-bold text-2xl">Students</h2>
+        <div class="flex flex-col gap-5 mt-2">
+          <% if (students.length === 0) { %>
+            <p class="text-[#7F8190] text-center">No students enrolled yet.</p>
+          <% } %>
+          <% students.forEach(function(student) { %>
+          <div class="student-card w-full flex items-center justify-between p-4 border border-[#EEEEEE] rounded-[20px]">
+            <div class="flex gap-4 items-center">
+              <div class="w-[50px] h-[50px] flex shrink-0 rounded-full overflow-hidden">
+                <img src="/assets/images/photos/default-photo.svg" class="w-full h-full object-cover" alt="photo">
+              </div>
+              <div class="flex flex-col gap-[2px]">
+                <p class="font-bold text-lg"><%= student.name %></p>
+                <p class="text-[#7F8190]"><%= student.email %></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-[14px]">
+              <% if (student.attempt && student.attempt.finishedAt) { %>
+                <a href="/teacher/courses/<%= course.id %>/rapport/<%= student.id %>"
+                  class="p-[6px_10px] rounded-[10px] <%= student.attempt.score >= 60 ? 'bg-[#06BC65] outline-[#06BC65]' : 'bg-[#FD445E] outline-[#FD445E]' %> font-bold text-xs text-white outline-dashed outline-[2px] outline-offset-[4px] mr-[6px]">
+                  <%= student.attempt.score %>% · <%= student.attempt.score >= 60 ? 'Passed' : 'Not Passed' %>
+                </a>
+              <% } else if (student.attempt) { %>
+                <p class="p-[6px_10px] rounded-[10px] bg-[#F6770B] font-bold text-xs text-white outline-dashed outline-[2px] outline-[#F6770B] outline-offset-[4px] mr-[6px]">In Progress</p>
+              <% } else { %>
+                <p class="p-[6px_10px] rounded-[10px] bg-[#A5ABB2] font-bold text-xs text-white outline-dashed outline-[2px] outline-[#A5ABB2] outline-offset-[4px] mr-[6px]">Not Started</p>
+              <% } %>
+              <form method="POST" action="/teacher/courses/<%= course.id %>/students/<%= student.id %>" onsubmit="return confirm('Remove this student from the course?');">
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit" class="w-[41px] h-[41px] flex shrink-0 items-center justify-center rounded-full bg-[#FFEBEE]">
+                  <img src="/assets/images/icons/trash.svg" alt="icon">
+                </button>
+              </form>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

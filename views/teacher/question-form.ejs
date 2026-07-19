@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <%- include("../partials/head", { title: mode === "create" ? "New Question" : "Edit Question" }) %>
+</head>
+<body class="font-poppins text-[#0A090B]">
+  <section id="content" class="flex">
+    <%- include("../partials/teacher-sidebar", { activeMenu: "courses" }) %>
+    <div id="menu-content" class="flex flex-col w-full pb-[30px]">
+      <%- include("../partials/topbar") %>
+      <%- include("../partials/flash") %>
+      <div class="flex flex-col gap-10 px-5 mt-5">
+        <div class="breadcrumb flex items-center gap-[30px]">
+          <a href="/teacher/courses" class="text-[#7F8190]">Manage Courses</a>
+          <span class="text-[#7F8190]">/</span>
+          <a href="/teacher/courses/<%= course.id %>" class="text-[#7F8190]"><%= course.name %></a>
+          <span class="text-[#7F8190]">/</span>
+          <span class="text-[#0A090B] font-semibold"><%= mode === "create" ? "New Question" : "Edit Question" %></span>
+        </div>
+      </div>
+
+      <%
+        const opts = (mode === "edit" && question) ? question.options : [];
+        function optText(i) { return opts[i] ? opts[i].text : ""; }
+        function optChecked(i) { return opts[i] && opts[i].isCorrect ? "checked" : ""; }
+      %>
+
+      <form method="POST"
+        action="<%= mode === 'create' ? '/teacher/courses/' + course.id + '/questions' : '/teacher/courses/' + course.id + '/questions/' + question.id %>"
+        class="mx-[70px] mt-[30px] flex flex-col gap-5">
+        <% if (mode === "edit") { %><input type="hidden" name="_method" value="PUT"><% } %>
+        <h2 class="font-bold text-2xl"><%= mode === "create" ? "Add New Question" : "Edit Question" %></h2>
+        <div class="flex flex-col gap-[10px]">
+          <p class="font-semibold">Question</p>
+          <div class="flex items-center w-[500px] h-[52px] p-[14px_16px] rounded-full border border-[#EEEEEE] focus-within:border-2 focus-within:border-[#0A090B]">
+            <div class="mr-[14px] w-6 h-6 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/icons/note-text.svg" class="h-full w-full object-contain" alt="icon">
+            </div>
+            <input type="text" class="font-semibold placeholder:text-[#7F8190] placeholder:font-normal w-full outline-none" placeholder="Write the question" name="question" value="<%= mode === 'edit' ? question.text : '' %>" required>
+          </div>
+        </div>
+        <div class="flex flex-col gap-[10px]">
+          <p class="font-semibold">Answers <span class="text-[#7F8190] font-normal">(pick the correct one)</span></p>
+          <% for (let i = 0; i < 4; i++) { %>
+          <div class="flex items-center gap-4">
+            <div class="flex items-center w-[500px] h-[52px] p-[14px_16px] rounded-full border border-[#EEEEEE] focus-within:border-2 focus-within:border-[#0A090B]">
+              <div class="mr-[14px] w-6 h-6 flex items-center justify-center overflow-hidden">
+                <img src="/assets/images/icons/edit.svg" class="h-full w-full object-contain" alt="icon">
+              </div>
+              <input type="text" class="font-semibold placeholder:text-[#7F8190] placeholder:font-normal w-full outline-none" placeholder="Write better answer option" name="answer-<%= i + 1 %>" value="<%= optText(i) %>" <%= i < 2 ? 'required' : '' %>>
+            </div>
+            <label class="font-semibold flex items-center gap-[10px] cursor-pointer">
+              <input type="radio" name="correct" value="<%= i %>" class="w-[24px] h-[24px] appearance-none checked:border-[3px] checked:border-solid checked:border-white rounded-full checked:bg-[#2B82FE] ring ring-[#EEEEEE]" <%= optChecked(i) %> required>
+              Correct
+            </label>
+          </div>
+          <% } %>
+        </div>
+        <div class="flex items-center gap-5 w-[500px]">
+          <a href="/teacher/courses/<%= course.id %>" class="w-full h-[52px] p-[14px_20px] bg-[#0A090B] rounded-full font-semibold text-white transition-all duration-300 text-center">Cancel</a>
+          <button type="submit" class="w-full h-[52px] p-[14px_20px] bg-[#6436F1] rounded-full font-bold text-white transition-all duration-300 hover:shadow-[0_4px_15px_0_#6436F14D] text-center">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</body>
+</html>
